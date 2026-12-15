@@ -40,6 +40,10 @@ ENTRY = (
 
 
 def main():
+    # Gate self-check: fail loudly here rather than silently
+    # shipping an invalid entry (1-160 chars, one line).
+    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
+    assert "\n" not in ENTRY
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
